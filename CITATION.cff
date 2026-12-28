@@ -5,6 +5,8 @@ type: software
 version: 1.0.0
 date-released: 2026-12-29
 license: MIT
+doi: 10.5281/zenodo.25727944
+repository-code: "https://github.com/subrahmanyamtanala-rgb/hpc-sleep-prediction"
 authors:
   - family-names: Tanala
     given-names: Subrahmanyam

@@ -1,4 +1,7 @@
 # When does prediction pay? Code for the SUSCOM manuscript
+
+Archived release v1.0.0: https://doi.org/10.5281/zenodo.25727944
+
 Simulator (C, with the economic MPC solved by HiGHS), controllers (timeout, reactive, forecast rule, PABFD placement, MPC, SAC, SAC-MPC), tuning, test and analysis.
 
     pip install -r requirements.txt
