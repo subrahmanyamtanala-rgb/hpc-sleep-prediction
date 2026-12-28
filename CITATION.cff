@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software."
+title: "When does prediction pay? Code for thermally constrained capacity control of HPC workloads in cloud data centers"
+type: software
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+authors:
+  - family-names: Tanala
+    given-names: Subrahmanyam
+    orcid: "https://orcid.org/0009-0003-7760-0522"
+    affiliation: "Anil Neerukonda Institute of Technology and Sciences (ANITS)"

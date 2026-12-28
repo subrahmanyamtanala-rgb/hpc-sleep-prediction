@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+src/libsim.so
+data/*
+!data/README.md
+_dbs/
