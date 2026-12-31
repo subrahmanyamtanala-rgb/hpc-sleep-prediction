@@ -21,7 +21,7 @@ def load(tr):
     run=np.maximum(a[:,3]/60,1/60.); req=np.where(a[:,8]>0,a[:,8]/60,run); u=np.unique(a[:,11],return_inverse=True)[1]
     d=dict(sub=a[:,1]/60,run=run,p=np.minimum(p,procs).astype(np.int32),req=np.maximum(req,run),user=u.astype(np.int32),st=(a[:,1]+np.maximum(a[:,2],0))/60)
     np.savez(npz,**d); _D[tr]=(d,procs); return _D[tr]
-lib=ct.CDLL(os.path.join(HERE,'libsim.so')); P=ct.c_void_p; D=ct.c_double; I=ct.c_int
+lib=ct.CDLL(os.path.join(HERE,'libsim_event.so' if os.environ.get('SIM_EVENT') else 'libsim.so')); P=ct.c_void_p; D=ct.c_double; I=ct.c_int
 lib.create.restype=P; lib.create.argtypes=[P]*24
 for n,a,r in(('destroy',[P],None),('apply_capacity',[P,D],None),('advance',[P],None),('timeout',[P,D],None),('mpc_init',[P,P],None),('mpc',[P,D,D,P,I],D),('capsum',[P],D),('obs',[P,P,P],None),('demand',[P,P,P],None),('results',[P,P,P],None),('episode',[P,I,D,D,P,I],None),('get',[P,I],D)): f=getattr(lib,n); f.argtypes=a; f.restype=r
 ptr=lambda x:x.ctypes.data_as(P); _N={}

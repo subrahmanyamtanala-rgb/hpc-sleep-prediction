@@ -69,7 +69,11 @@ void advance(Sim*s){int N=s->N;s->stepE=0;s->stepV=0;
     for(int i=0;i<N;i++){if(s->state[i]==2&&s->wk[i]<=s->t)s->state[i]=1;else if(s->state[i]==3&&s->wk[i]<=s->t)s->state[i]=0;}
     int m=0; for(int k=0;k<s->nr;k++){int j=s->rj[k]; if(s->end[j]<=s->t){Alloc*A=&s->al[j];for(int x=0;x<A->n;x++)s->used[A->h[x]]-=A->a[x];free(A->h);free(A->a);A->h=A->a=0;A->n=A->cap=0;int u=s->user[j];s->h1[u]=s->h2[u];s->h2[u]=s->runh[j];}else s->rj[m++]=j;} s->nr=m;
     while(s->nxt<s->n&&s->sub[s->nxt]<=s->t){int j=s->nxt++,u=s->user[j];double e=s->req[j]; if(s->h2[u]>=0){double h=s->h1[u]>=0?.5*(s->h1[u]+s->h2[u]):s->h2[u];e=dmin(e,h);} s->est[j]=dmax(1,e);s->q[s->nq++]=j;}
-    schedule(s); int sc=s->t>=s->WARM; double e=0,se=0,sn=0;int nn=0,hr=sc&&s->t%60==0;
+    schedule(s);
+#ifdef EVENT   /* robustness test: wake hosts in the minute in which a job has to wait, not at the next control step */
+    if(s->nq){double r,q;demand(s,&r,&q);if(oncap(s)<r+q)apply_capacity(s,r+q);}
+#endif
+    int sc=s->t>=s->WARM; double e=0,se=0,sn=0;int nn=0,hr=sc&&s->t%60==0;
     for(int i=0;i<N;i++){double g=gainf(s,i),dp=s->dP[i*NL+s->used[i]],dt=s->dPt[i*NL+s->used[i]],P=s->state[i]==1?s->idle[i]+g*dt:s->state[i]==2?.5*(s->idle[i]+s->pmax[i]):s->state[i]==3?s->idle[i]:PSLEEP;
       s->idles[i]=s->state[i]==1&&!s->used[i]?s->idles[i]+1:0; s->temp[i]+=((20+s->off[i]+sw)+s->Rt[i]*P-s->temp[i])/s->tau[i]; e+=P;
       if(sc){int v=s->temp[i]>TMAX; if(v){s->tviol++;s->vh[i]=1;s->vrun[i]++;if(s->vrun[i]>s->vmax)s->vmax=s->vrun[i];}else{if(s->vrun[i])s->vev++;s->vrun[i]=0;} if(s->temp[i]>s->tpeak)s->tpeak=s->temp[i]; if(s->state[i]>0){s->awk+=s->cores[i];s->hm++;}}

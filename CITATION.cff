@@ -2,10 +2,13 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper and this software."
 title: "When does prediction pay? Code for thermally constrained capacity control of HPC workloads in cloud data centers"
 type: software
-version: 1.0.0
-date-released: 2026-12-29
+version: 1.1.0
+date-released: 2026-12-31
 license: MIT
-doi: 10.5281/zenodo.25727944
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25727944
+    description: Archive of version 1.0.0
 repository-code: "https://github.com/subrahmanyamtanala-rgb/hpc-sleep-prediction"
 authors:
   - family-names: Tanala

@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 src/libsim.so
+src/libsim_event.so
 data/*
 !data/README.md
 _dbs/
